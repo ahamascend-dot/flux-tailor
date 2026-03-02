@@ -1,0 +1,243 @@
+:root {
+  color-scheme: dark;
+  --bg: #05060b;
+  --panel: #0e101b;
+  --panel-alt: #12142a;
+  --text: #f4f6ff;
+  --muted: #7f86aa;
+  --accent: #8b61ff;
+  --accent-2: #3dd7c4;
+  --danger: #ff6b81;
+  --font: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(139, 97, 255, 0.15), transparent 35%),
+    radial-gradient(circle at 80% 0%, rgba(61, 215, 196, 0.18), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  padding: 2rem clamp(1rem, 4vw, 4rem) 4rem;
+}
+
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font);
+  font-size: 1rem;
+  border-radius: 0.8rem;
+  border: 1px solid transparent;
+}
+
+button {
+  padding: 0.8rem 1.4rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--text);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(139, 97, 255, 0.3);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) 1fr;
+  gap: 1.5rem;
+}
+
+.panel {
+  background: rgba(14, 16, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 25px 120px rgba(0, 0, 0, 0.4);
+}
+
+.inputs textarea,
+.inputs input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+}
+
+.field-group {
+  margin-bottom: 1.2rem;
+}
+
+.field-group.inline {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.result-block {
+  background: var(--panel);
+  border-radius: 1.4rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.result-block h2 {
+  margin-top: 0;
+}
+
+.result-block textarea {
+  width: 100%;
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem;
+  resize: vertical;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+}
+
+ul li {
+  margin-bottom: 0.3rem;
+}
+
+.chips {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(61, 215, 196, 0.15);
+  border: 1px solid rgba(61, 215, 196, 0.4);
+  font-size: 0.9rem;
+}
+
+.gap-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--muted);
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+#missingList li {
+  color: var(--danger);
+}
+
+#coveredList li {
+  color: var(--accent-2);
+}
+
+#trackerForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+#trackerForm input,
+#trackerForm select {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 0.5rem 0.8rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+tbody td,
+thead th {
+  padding: 0.75rem 0.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    flex-direction: column;
+  }
+}

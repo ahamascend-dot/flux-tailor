@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flux Tailor – resume + JD alignment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Flux Tailor</h1>
+      <p>Drop a job description, bring your base résumé, and get a tailored version in seconds.</p>
+    </div>
+    <button id="exportBtn" class="ghost">Download tailored pack</button>
+  </header>
+
+  <main>
+    <section class="panel inputs">
+      <div class="field-group">
+        <label for="candidateName">Candidate name</label>
+        <input id="candidateName" type="text" placeholder="e.g. Lumi Arora" />
+      </div>
+      <div class="field-group">
+        <label for="targetRole">Target role / level</label>
+        <input id="targetRole" type="text" placeholder="e.g. Senior Product Manager" />
+      </div>
+      <div class="field-group">
+        <label for="resumeInput">Base résumé (paste plain text, bullets, summary, etc.)</label>
+        <textarea id="resumeInput" rows="12" placeholder="Paste your current résumé text here"></textarea>
+      </div>
+      <div class="field-group">
+        <label for="jobInput">Job description</label>
+        <textarea id="jobInput" rows="12" placeholder="Paste the JD text or responsibilities here"></textarea>
+      </div>
+      <div class="field-group inline">
+        <button id="analyzeBtn">Analyze & tailor</button>
+        <button id="loadSample" class="ghost">Load sample data</button>
+      </div>
+    </section>
+
+    <section class="panel results" id="resultsPanel" hidden>
+      <div class="result-block" id="jdInsights">
+        <h2>Role intelligence</h2>
+        <div class="grid">
+          <div>
+            <h3>Signal pulses</h3>
+            <ul id="signalList"></ul>
+          </div>
+          <div>
+            <h3>Hard skill stack</h3>
+            <ul id="hardSkillList"></ul>
+          </div>
+          <div>
+            <h3>Soft skills & tone</h3>
+            <ul id="softSkillList"></ul>
+          </div>
+        </div>
+        <div class="chips" id="keywordChips"></div>
+      </div>
+
+      <div class="result-block" id="gapAnalysis">
+        <h2>Coverage & gaps</h2>
+        <div class="gap-summary">
+          <p><strong>Coverage:</strong> <span id="coverageScore">0%</span> keyword match</p>
+          <p><strong>Focus now:</strong> <span id="priorityKeywords"></span></p>
+        </div>
+        <div class="lists">
+          <div>
+            <h3>Already covered</h3>
+            <ul id="coveredList"></ul>
+          </div>
+          <div>
+            <h3>Missing / light</h3>
+            <ul id="missingList"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-block" id="tailoredBullets">
+        <h2>Auto-tailored résumé</h2>
+        <textarea id="tailoredResume" rows="14"></textarea>
+        <div class="field-group inline">
+          <button id="copyTailored">Copy tailored résumé</button>
+          <button id="regenerateBullets" class="ghost">Regenerate wording</button>
+        </div>
+      </div>
+
+      <div class="result-block" id="coverAssist">
+        <h2>Hiring manager blurb</h2>
+        <textarea id="coverText" rows="7"></textarea>
+        <button id="copyCover" class="ghost">Copy blurb</button>
+      </div>
+
+      <div class="result-block" id="tracker">
+        <h2>Application tracker</h2>
+        <form id="trackerForm">
+          <input type="text" id="jobTitle" placeholder="Role title" required>
+          <input type="text" id="company" placeholder="Company" required>
+          <input type="url" id="jobLink" placeholder="Job link (optional)">
+          <select id="status">
+            <option value="queued">Queued</option>
+            <option value="applied">Applied</option>
+            <option value="interview">Interview</option>
+            <option value="offer">Offer</option>
+          </select>
+          <button type="submit">Add to tracker</button>
+        </form>
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Resume version</th>
+            </tr>
+          </thead>
+          <tbody id="trackerTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built by aham · supreme intelligence with empathy · Flux Tailor prototype
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
